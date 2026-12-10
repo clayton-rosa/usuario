@@ -2,11 +2,16 @@ package com.claycodeusuario.business;
 
 
 import com.claycodeusuario.business.converter.UsuarioConverter;
+import com.claycodeusuario.business.dtos.LoginDTO;
 import com.claycodeusuario.business.dtos.UsuarioDTO;
 import com.claycodeusuario.infrastructure.entity.Usuario;
 import com.claycodeusuario.infrastructure.exceptios.ConflictException;
 import com.claycodeusuario.infrastructure.repository.UsuarioRepository;
+import com.claycodeusuario.infrastructure.security.JwtUtil;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +22,8 @@ public class UsuarioService {
     private final UsuarioRepository usuarioRepository;
     private final UsuarioConverter usuarioConverter;
     private final PasswordEncoder passwordEncoder;
+    private final AuthenticationManager authenticationManager;
+    private final JwtUtil jwtUtil;
 
     public UsuarioDTO salvarUsuario(UsuarioDTO dto) {
         tratarEmailExistente(dto.getEmail());
@@ -38,5 +45,12 @@ public class UsuarioService {
 
     public Boolean verificarEmailExiste(String email) {
         return usuarioRepository.existsByEmail(email);
+    }
+
+    public String login(LoginDTO dto) {
+        Authentication authentication = authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(dto.getEmail(), dto.getSenha())
+        );
+        return "Bearer " + jwtUtil.generateToken(authentication.getName());
     }
 }

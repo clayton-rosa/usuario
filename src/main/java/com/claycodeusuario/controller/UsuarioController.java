@@ -1,6 +1,7 @@
 package com.claycodeusuario.controller;
 
 import com.claycodeusuario.business.UsuarioService;
+import com.claycodeusuario.business.dtos.LoginDTO;
 import com.claycodeusuario.business.dtos.UsuarioDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -19,5 +20,10 @@ public class UsuarioController {
     @PostMapping
     public ResponseEntity<UsuarioDTO> salvarUsuario(@RequestBody UsuarioDTO dto) {
         return ResponseEntity.ok(usuarioService.salvarUsuario(dto));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<String> login(@RequestBody LoginDTO dto) {
+        return ResponseEntity.ok(usuarioService.login(dto));
     }
 }
