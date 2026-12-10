@@ -1,4 +1,4 @@
-package com.javanautausuario.infrastructure.security;
+package com.claycodeusuario.infrastructure.security;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

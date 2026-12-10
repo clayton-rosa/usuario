@@ -1,8 +1,8 @@
-package com.javanautausuario.infrastructure.security;
+package com.claycodeusuario.infrastructure.security;
 
 
-import com.javanautausuario.infrastructure.entity.Usuario;
-import com.javanautausuario.infrastructure.repository.UsuarioRepository;
+import com.claycodeusuario.infrastructure.entity.Usuario;
+import com.claycodeusuario.infrastructure.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

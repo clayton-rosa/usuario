@@ -1,4 +1,4 @@
-package com.javanautausuario.infrastructure.security;
+package com.claycodeusuario.infrastructure.security;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
