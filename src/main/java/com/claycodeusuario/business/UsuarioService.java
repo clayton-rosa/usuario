@@ -2,11 +2,14 @@ package com.claycodeusuario.business;
 
 
 import com.claycodeusuario.business.converter.UsuarioConverter;
+import com.claycodeusuario.business.dtos.EnderecoDTO;
 import com.claycodeusuario.business.dtos.LoginDTO;
 import com.claycodeusuario.business.dtos.UsuarioDTO;
+import com.claycodeusuario.infrastructure.entity.Endereco;
 import com.claycodeusuario.infrastructure.entity.Usuario;
 import com.claycodeusuario.infrastructure.exceptios.ConflictException;
 import com.claycodeusuario.infrastructure.exceptios.ResourceNotFoundException;
+import com.claycodeusuario.infrastructure.repository.EnderecoRepository;
 import com.claycodeusuario.infrastructure.repository.UsuarioRepository;
 import com.claycodeusuario.infrastructure.security.JwtUtil;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +28,7 @@ public class UsuarioService {
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final JwtUtil jwtUtil;
+    private final EnderecoRepository enderecoRepository;
 
     public UsuarioDTO salvarUsuario(UsuarioDTO dto) {
         tratarEmailExistente(dto.getEmail());
@@ -77,5 +81,13 @@ public class UsuarioService {
         );
         entity = usuarioConverter.updateUsuario(dto, entity);
         return usuarioConverter.paraUsuarioDTO(usuarioRepository.save(entity));
+    }
+
+    public EnderecoDTO atualizarDadosEndereco(EnderecoDTO dto, Long id) {
+        Endereco entity = enderecoRepository.findById(id).orElseThrow(
+                () -> new ResourceNotFoundException("Id não encontrado. " + id)
+        );
+        entity = usuarioConverter.updateEndereco(dto, entity);
+        return usuarioConverter.paraEnderecoDTO(enderecoRepository.save(entity));
     }
 }
