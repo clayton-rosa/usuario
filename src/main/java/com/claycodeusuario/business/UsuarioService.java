@@ -64,4 +64,8 @@ public class UsuarioService {
             throw new ResourceNotFoundException("Email não encontrado. ", e.getCause());
         }
     }
+
+    public void deletarUsuarioPorEmail(String email) {
+        usuarioRepository.deleteByEmail(email);
+    }
 }
