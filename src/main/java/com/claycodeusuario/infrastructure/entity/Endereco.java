@@ -1,34 +1,30 @@
 package com.claycodeusuario.infrastructure.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-import java.util.List;
+import lombok.*;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 @Entity
-@Table(name = "usuario")
-public class Usuario {
+@Table(name = "endereco")
+public class Endereco {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name = "nome", length = 100)
-    private String nome;
-    @Column(name = "email", length = 100)
-    private String email;
-    @Column(name = "senha")
-    private String senha;
-    @JoinColumn(name = "usuario_id", referencedColumnName = "id")
-    @OneToMany(cascade = CascadeType.ALL)
-    private List<Endereco> enderecos;
-    @JoinColumn(name = "usuario_id", referencedColumnName = "id")
-    @OneToMany(cascade = CascadeType.ALL)
-    private List<Telefone> telefones;
+    @Column(name = "rua", length = 100)
+    private String rua;
+    @Column(name = "numero", length = 10)
+    private Long numero;
+    @Column(name = "complemento", length = 100)
+    private String complemento;
+    @Column(name = "cidade", length = 100)
+    private String cidade;
+    @Column(name = "estado", length = 2)
+    private String estado;
+    @Column(name = "cep", length = 10)
+    private String cep;
 }

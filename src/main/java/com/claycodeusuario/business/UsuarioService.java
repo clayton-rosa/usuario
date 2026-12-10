@@ -1,0 +1,42 @@
+package com.claycodeusuario.business;
+
+
+import com.claycodeusuario.business.converter.UsuarioConverter;
+import com.claycodeusuario.business.dtos.UsuarioDTO;
+import com.claycodeusuario.infrastructure.entity.Usuario;
+import com.claycodeusuario.infrastructure.exceptios.ConflictException;
+import com.claycodeusuario.infrastructure.repository.UsuarioRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class UsuarioService {
+
+    private final UsuarioRepository usuarioRepository;
+    private final UsuarioConverter usuarioConverter;
+    private final PasswordEncoder passwordEncoder;
+
+    public UsuarioDTO salvarUsuario(UsuarioDTO dto) {
+        tratarEmailExistente(dto.getEmail());
+        dto.setSenha(passwordEncoder.encode(dto.getSenha()));
+        Usuario entity = usuarioConverter.paraUsuario(dto);
+        return usuarioConverter.paraUsuarioDTO(usuarioRepository.save(entity));
+    }
+
+    public void tratarEmailExistente(String email) {
+        try {
+            boolean existe = verificarEmailExiste(email);
+            if (existe) {
+                throw new ConflictException("Email já cadastrado. " + email);
+            }
+        } catch (ConflictException e) {
+            throw new ConflictException("Email já cadastrado. ", e.getCause());
+        }
+    }
+
+    public Boolean verificarEmailExiste(String email) {
+        return usuarioRepository.existsByEmail(email);
+    }
+}

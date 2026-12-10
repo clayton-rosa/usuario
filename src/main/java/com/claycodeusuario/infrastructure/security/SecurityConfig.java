@@ -1,4 +1,4 @@
-package com.javanautausuario.infrastructure.security;
+package com.claycodeusuario.infrastructure.security;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
