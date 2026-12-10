@@ -6,6 +6,7 @@ import com.claycodeusuario.business.dtos.LoginDTO;
 import com.claycodeusuario.business.dtos.UsuarioDTO;
 import com.claycodeusuario.infrastructure.entity.Usuario;
 import com.claycodeusuario.infrastructure.exceptios.ConflictException;
+import com.claycodeusuario.infrastructure.exceptios.ResourceNotFoundException;
 import com.claycodeusuario.infrastructure.repository.UsuarioRepository;
 import com.claycodeusuario.infrastructure.security.JwtUtil;
 import lombok.RequiredArgsConstructor;
@@ -52,5 +53,15 @@ public class UsuarioService {
                 new UsernamePasswordAuthenticationToken(dto.getEmail(), dto.getSenha())
         );
         return "Bearer " + jwtUtil.generateToken(authentication.getName());
+    }
+
+    public UsuarioDTO buscarUsuarioPorEmail(String email) {
+        try {
+            return usuarioConverter.paraUsuarioDTO(usuarioRepository.findByEmail(email).orElseThrow(
+                    () -> new ResourceNotFoundException("Email não encontrado. " + email))
+            );
+        } catch (ResourceNotFoundException e) {
+            throw new ResourceNotFoundException("Email não encontrado. ", e.getCause());
+        }
     }
 }
