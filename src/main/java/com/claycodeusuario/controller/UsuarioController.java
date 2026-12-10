@@ -1,7 +1,9 @@
 package com.claycodeusuario.controller;
 
 import com.claycodeusuario.business.UsuarioService;
+import com.claycodeusuario.business.dtos.EnderecoDTO;
 import com.claycodeusuario.business.dtos.LoginDTO;
+import com.claycodeusuario.business.dtos.TelefoneDTO;
 import com.claycodeusuario.business.dtos.UsuarioDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -33,5 +35,23 @@ public class UsuarioController {
     public ResponseEntity<Void> deletarUsuarioPorEmail(@PathVariable String email) {
         usuarioService.deletarUsuarioPorEmail(email);
         return ResponseEntity.ok().build();
+    }
+
+    @PutMapping
+    public ResponseEntity<UsuarioDTO> atualizarDadosUsuario(@RequestBody UsuarioDTO dto,
+                                                            @RequestHeader("Authorization") String token) {
+        return ResponseEntity.ok(usuarioService.atualizarDadosUsuario(dto, token));
+    }
+
+    @PutMapping("/endereco")
+    public ResponseEntity<EnderecoDTO> atualizarDadosEndereco(@RequestBody EnderecoDTO dto,
+                                                             @RequestParam("id") Long id) {
+        return ResponseEntity.ok(usuarioService.atualizarDadosEndereco(dto, id));
+    }
+
+    @PutMapping("/telefone")
+    public ResponseEntity<TelefoneDTO> atualizarDadosTelefone(@RequestBody TelefoneDTO dto,
+                                                              @RequestParam("id") Long id) {
+        return ResponseEntity.ok(usuarioService.atualizarDadosTelefone(dto, id));
     }
 }
